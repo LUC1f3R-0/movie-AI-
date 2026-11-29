@@ -8,18 +8,19 @@ public sealed class ApiKeyMiddleware
     private const string HeaderName = "X-API-Key";
 
     private readonly RequestDelegate _next;
-    // private readonly IConfiguration _configuration;
+    private readonly IConfiguration _configuration;
     private readonly ILogger<ApiKeyMiddleware> _logger;
 
     public ApiKeyMiddleware(RequestDelegate next, IConfiguration configuration, ILogger<ApiKeyMiddleware> logger)
     {
         _next = next;
         _logger = logger;
+        _configuration = configuration;
     }
 
     public async Task InvokeAsync(HttpContext context)
     {
-        var configuredApiKey = configuration["Keys:xApiKey"];
+        var configuredApiKey = _configuration["Keys:xApiKey"];
 
         // Check server configuration.
         if (string.IsNullOrWhiteSpace(configuredApiKey))

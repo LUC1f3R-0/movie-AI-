@@ -1,9 +1,77 @@
-var builder = WebApplication.CreateBuilder(args);
+using movie_AI_BE.Exceptions;
+using movie_AI_BE.Extensions;
+using movie_AI_BE.Middleware;
 
+// ==========================================
+// 1. CREATE BUILDER
+// ==========================================
+var builder = WebApplication.CreateBuilder(args);
+// ==========================================
+// 2. CONFIGURATION & LOGGING
+// ==========================================
+
+// Configuration sources
+// Environment variables
+// Logging configuration
+// Strongly typed options
+
+
+// ==========================================
+// 3. REGISTER SERVICES
+// ==========================================
+
+// Framework services
 builder.Services.AddControllers();
+
+// Exception handling
+builder.Services.AddExceptionHandler<GlobalExceptionHanddler>();
+builder.Services.AddProblemDetails();
+
+// API documentation
+builder.Services.AddOpenApi();
+
+// External services
+builder.Services.AddHttpClient();
+
+// CORS
+builder.Services.AddCorsConfiguration(builder.Configuration);
 
 var app = builder.Build();
 
+// ==========================================
+// 5. ERROR HANDLING
+// ==========================================
+app.UseExceptionHandler();
+
+// ==========================================
+// 6. ENVIRONMENT-SPECIFIC CONFIGURATION
+// ==========================================
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    app.UseSwaggerUI(options =>
+        {
+            options.SwaggerEndpoint("/openapi/v1.json", "v1");
+        });
+}
+
+// ==========================================
+// 7. HTTP REQUEST PIPELINE
+// ==========================================
+app.UseHttpsRedirection();
+
+app.UseRouting();
+
+app.UseCors("AngularClient");
+
+app.UseMiddleware<ApiKeyMiddleware>();
+
+// ==========================================
+// 8. MAP ENDPOINTS
+// ==========================================
 app.MapControllers();
 
+// ==========================================
+// 9. RUN APPLICATION
+// ==========================================
 app.Run();
