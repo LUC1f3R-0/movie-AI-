@@ -16,15 +16,15 @@ public static class CorsExtensions
             options.AddPolicy("AngularClient", policy =>
             {
                 policy
-                    .WithOrigins(allowedOrigins)
-                    .AllowAnyHeader()
-                    .AllowAnyMethod();
+                .WithOrigins(allowedOrigins)
+                .AllowAnyHeader()
+                .AllowAnyMethod();
 
                 // Add .AllowCredentials() if using
                 // cross-origin authentication cookies.
             });
         });
-
+        
         return services;
     }
 }

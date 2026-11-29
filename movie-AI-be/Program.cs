@@ -1,11 +1,13 @@
 using movie_AI_BE.Exceptions;
 using movie_AI_BE.Extensions;
 using movie_AI_BE.Middleware;
+using movie_AI_BE.Persistence;
 
 // ==========================================
 // 1. CREATE BUILDER
 // ==========================================
 var builder = WebApplication.CreateBuilder(args);
+
 // ==========================================
 // 2. CONFIGURATION & LOGGING
 // ==========================================
@@ -29,6 +31,8 @@ builder.Services.AddProblemDetails();
 
 // API documentation
 builder.Services.AddOpenApi();
+
+builder.Services.AddDatabaseConnection(builder.Configuration);
 
 // External services
 builder.Services.AddHttpClient();
