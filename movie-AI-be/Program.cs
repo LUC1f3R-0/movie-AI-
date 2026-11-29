@@ -1,3 +1,4 @@
+using movie_AI_be.Extensions;
 using movie_AI_BE.Exceptions;
 using movie_AI_BE.Extensions;
 using movie_AI_BE.Middleware;
@@ -39,6 +40,8 @@ builder.Services.AddHttpClient();
 
 // CORS
 builder.Services.AddCorsConfiguration(builder.Configuration);
+
+builder.Services.AddHostedService<StartupInitializer>();
 
 var app = builder.Build();
 
