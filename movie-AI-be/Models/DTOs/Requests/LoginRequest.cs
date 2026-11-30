@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace movie_AI_BE.Requests;
+namespace movie_AI_BE.AuthenticationResponses;
 
 public sealed class LoginRequest
 {
@@ -11,3 +11,4 @@ public sealed class LoginRequest
     [Required(ErrorMessage = "Password is Required")]
     public string Password { get; set; } = string.Empty;
 }
+

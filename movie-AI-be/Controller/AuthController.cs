@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
-using movie_AI_BE.Models;
-using movie_AI_BE.Requests;
+using movie_AI_BE.Models.Responces;
+using movie_AI_BE.AuthenticationResponses;
+using movie_AI_BE.AuthenticationInputs;
 
 namespace movie_AI_BE.Controller;
 
@@ -15,6 +16,14 @@ public sealed class AuthController : ControllerBase
 
         Console.WriteLine(input.Email);
         Console.WriteLine(input.Password);
+        return;
+    }
+
+    [HttpPost("register")]
+    public async Task<ActionResult<ApiResponses<object>>> Register([FromBody] RegisterRequest request, CancellationToken ct)
+    {
+        var input = new RegisterInput(request.Name, request.Email, request.Password);
+        
         return;
     }
 }
