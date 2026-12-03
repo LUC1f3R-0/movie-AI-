@@ -20,5 +20,8 @@ public sealed record RegisterInput(
 
     [Required]
     [EmailAddress]
-    string Email
+    string Email,
+
+    [Required]
+    string ConfirmPassowrd
 );

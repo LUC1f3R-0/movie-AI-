@@ -1,1 +1,9 @@
-// public sealed class 
+using movie_AI_BE.AuthenticationInputs;
+using movie_AI_BE.Models.DTOs.Responses;
+
+namespace movie_AI_BE.Service.Interface;
+
+public interface IAuthService
+{
+    Task<UserDto> RegisterAsync(RegisterInput input, CancellationToken ct = default);
+}

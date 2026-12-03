@@ -3,6 +3,12 @@ using movie_AI_BE.Exceptions;
 using movie_AI_BE.Extensions;
 using movie_AI_BE.Middleware;
 using movie_AI_BE.Persistence;
+using movie_AI_BE.Repository;
+using movie_AI_BE.Repository.Interface;
+using movie_AI_BE.Security.Interface;
+using movie_AI_BE.Security.Services;
+using movie_AI_BE.Service.Interface;
+using movie_AI_BE.Services;
 
 // ==========================================
 // 1. CREATE BUILDER
@@ -37,6 +43,16 @@ builder.Services.AddDatabaseConnection(builder.Configuration);
 
 // External services
 builder.Services.AddHttpClient();
+
+// 3.4 Repository layer
+builder.Services.AddScoped<IAuthRepository, AuthRepository>();
+
+// 3.5 Security services
+builder.Services.AddScoped<IPasswordService, PasswordService>();
+// builder
+
+// 3.6 Application / Business services
+builder.Services.AddScoped<IAuthService, AuthService>();
 
 // CORS
 builder.Services.AddCorsConfiguration(builder.Configuration);

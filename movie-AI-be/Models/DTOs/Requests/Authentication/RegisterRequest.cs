@@ -12,4 +12,7 @@ public sealed class RegisterRequest
 
     [Required(ErrorMessage = "Password is Required")]
     public string Password { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Password is Required")]
+    public string ConfirmPassword { get; set; } = string.Empty;
 }
