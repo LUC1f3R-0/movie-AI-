@@ -11,5 +11,7 @@ export const apiKeyInterceptor: HttpInterceptorFn = (req, next) => {
       'X-API-Key': environment.xApiKey
     }
   });
+  
   return next(modifiedRequest);
+  
 };
