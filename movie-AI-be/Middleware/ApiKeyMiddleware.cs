@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+using movie_AI_BE.Models.Responces;
 
 namespace movie_AI_BE.Middleware;
 
@@ -63,14 +64,16 @@ public sealed class ApiKeyMiddleware
         await _next(context);
     }
 
-    private static async Task UnauthorizedResponse(HttpContext context)
+    private static async Task UnauthorizedResponse(HttpContext context) 
     {
         context.Response.StatusCode = StatusCodes.Status401Unauthorized;
-
-        await context.Response.WriteAsJsonAsync(new
-        {
-            success = false,
-            message = "Invalid or missing API key."
-        });
+        Console.WriteLine("running");
+        await context.Response.WriteAsJsonAsync(new ApiResponses<object> 
+        { 
+            Success = false, 
+            Message = "Invalid or missing API key.", 
+            Data = null 
+        }); 
     }
+
 }

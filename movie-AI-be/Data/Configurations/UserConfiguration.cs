@@ -25,7 +25,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
 
         builder.Property(u => u.temp_otp_Hashed);
 
-        builder.Property(u => u.Role).IsRequired();
+        builder.Property(u => u.Role).IsRequired().HasConversion<string>();
 
         builder.Property(u => u.Status).IsRequired();
 

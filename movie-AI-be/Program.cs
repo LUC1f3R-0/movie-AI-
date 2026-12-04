@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using movie_AI_be.Extensions;
 using movie_AI_BE.Exceptions;
 using movie_AI_BE.Extensions;
@@ -30,7 +31,10 @@ var builder = WebApplication.CreateBuilder(args);
 // ==========================================
 
 // Framework services
-builder.Services.AddControllers();
+builder.Services.AddControllers().AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    });
 
 // Exception handling
 builder.Services.AddExceptionHandler<GlobalExceptionHanddler>();

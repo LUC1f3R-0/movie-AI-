@@ -16,11 +16,11 @@ public sealed record RegisterInput(
     string? Name,
 
     [Required]
-    string Passowrd,
-
-    [Required]
     [EmailAddress]
     string Email,
+
+    [Required]
+    string Passowrd,
 
     [Required]
     string ConfirmPassowrd

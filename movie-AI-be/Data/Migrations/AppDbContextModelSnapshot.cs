@@ -97,8 +97,9 @@ namespace movie_AI_be.Data.Migrations
                     b.Property<DateTimeOffset>("Otp_Expired_atutc")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<int>("Role")
-                        .HasColumnType("integer");
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<int>("Status")
                         .HasColumnType("integer");

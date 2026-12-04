@@ -1,30 +1,63 @@
 <p>register works!</p>
 <div class="registerForm">
-  
-  <div>
-    <label for="">Name</label>
-    <input type="text"/>
-  </div>
-  
-  <div>
-    <label for="">Email</label>
-    <input type="email"/>
-  </div>
-  
-  <div>
-    <label for="">User Name</label>
-    <input type="name"/>
-  </div>
-  
-  <div>
-    <label for="">Password</label>
-    <input type="passowrd"/>
-  </div>
-  
-  <div>
-    <label for="">Confimed passowrd</label>
-    <input type="password"/>
-  </div>
-  
+  <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+    <div>
+      <label for="">Name</label>
+      <input type="text" formControlName="name"/>
+      
+      @if(registerForm.controls.name.touched && registerForm.controls.name.errors?.['maxlength'])
+      {
+      <div class="text-red-600">
+        Too Much Characters
+      </div>
+      }
+    </div>
+    
+    <div>
+      <label for="">Email</label>
+      <input type="email" formControlName="email"/>
+      <div>
+        @if(registerForm.controls.email.touched)
+        {
+        @if(registerForm.controls.email.errors?.['required'])
+        {
+        <div class="text-red-600">
+          Email Required
+        </div>
+        }
+        @if(registerForm.controls.email.errors?.['email'])
+        {
+        <div class="text-red-600">
+          Invalid Email
+        </div>        
+        }
+        }
+      </div>
+    </div>
+    
+    <div>
+      <label for="">Password</label>
+      <input type="password" formControlName="password"/>
+      @if(registerForm.controls.password.touched && registerForm.controls.password.errors?.['required'])
+      {
+      <div>
+        <div class="text-red-600">
+          Pssword Required
+        </div>
+      </div>
+      }
+    </div>
+    
+    <div>
+      <label for="">Confirm Password</label>
+      <input type="password" formControlName="confirmPassword"/>
+      @if (registerForm.controls.confirmPassword.touched && registerForm.hasError('passwordMismatch')) {
+        <div class="text-red-600">
+          Passwords do not match
+        </div>
+      }
+      <button type="submit">Register</button>
+    </div>
+  </form>
 </div>
 <a routerLink="/login">Login</a>

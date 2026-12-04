@@ -21,6 +21,10 @@ public sealed class AuthService : IAuthService
 
     public async Task<UserDto> RegisterAsync(RegisterInput input, CancellationToken ct = default)
     {
+        
+        Console.WriteLine("pass from service: "+ input.Passowrd);
+        Console.WriteLine("confirm pass from service: "+input.ConfirmPassowrd);
+        
         if (input.Passowrd != input.ConfirmPassowrd)
         {
             throw new ValidationException("Passwords do not match.");
@@ -34,7 +38,7 @@ public sealed class AuthService : IAuthService
         }
 
         var hashedPassword = _passwordService.Hash(input.Passowrd);
-
+        Console.WriteLine(hashedPassword);
         var user = new User
         {
             Name = input.Name ?? string.Empty,

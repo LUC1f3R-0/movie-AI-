@@ -31,12 +31,19 @@ public sealed class AuthController : ControllerBase
     [HttpPost("register")]
     public async Task<ActionResult<ApiResponses<UserDto>>> Register([FromBody] RegisterRequest request, CancellationToken ct)
     {
+        Console.WriteLine("user name :"+ request.Name);
+        Console.WriteLine("user email :"+ request.Email);
+        Console.WriteLine("user password :"+ request.Password);
+        Console.WriteLine("user confiem pass :" + request.ConfirmPassword);
+        Console.WriteLine("_____________________________________________________________________________");
+
         var input = new RegisterInput(request.Name?.Trim(), request.Email.Trim().ToLowerInvariant(), request.Password, request.ConfirmPassword);
+        
         var user = await _authService.RegisterAsync(input, ct);
         return StatusCode(StatusCodes.Status201Created, new ApiResponses<UserDto>
         {
             Success = true,
-            Message = "Registered successfully.",
+            Message = "Registreation success.",
             Data = user
         });
     }
