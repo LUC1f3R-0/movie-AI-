@@ -21,24 +21,17 @@ public sealed class AuthController : ControllerBase
     [HttpPost("login")]
     public async Task Login([FromBody] LoginRequest request, CancellationToken ct)
     {
-        var input = new LoginInput(request.Email, request.Password);
+        var input = new LoginInput(request.Email.Trim().ToLowerInvariant(), request.Password);
 
-        Console.WriteLine(input.Email);
-        Console.WriteLine(input.Password);
+        var user = await _authService.LoginAsync(input, ct);
+        Console.WriteLine(user);
         return;
     }
 
     [HttpPost("register")]
     public async Task<ActionResult<ApiResponses<UserDto>>> Register([FromBody] RegisterRequest request, CancellationToken ct)
     {
-        Console.WriteLine("user name :"+ request.Name);
-        Console.WriteLine("user email :"+ request.Email);
-        Console.WriteLine("user password :"+ request.Password);
-        Console.WriteLine("user confiem pass :" + request.ConfirmPassword);
-        Console.WriteLine("_____________________________________________________________________________");
-
         var input = new RegisterInput(request.Name?.Trim(), request.Email.Trim().ToLowerInvariant(), request.Password, request.ConfirmPassword);
-        
         var user = await _authService.RegisterAsync(input, ct);
         return StatusCode(StatusCodes.Status201Created, new ApiResponses<UserDto>
         {

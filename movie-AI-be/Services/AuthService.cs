@@ -12,31 +12,27 @@ public sealed class AuthService : IAuthService
 {
     private readonly IAuthRepository _authRepository;
     private readonly IPasswordService _passwordService;
-
-    public AuthService(IAuthRepository authRepository, IPasswordService passwordService)
+    private readonly ITokenService _tokenService;
+    
+    public AuthService(IAuthRepository authRepository, IPasswordService passwordService, ITokenService tokenService)
     {
         _authRepository = authRepository;
         _passwordService = passwordService;
+        _tokenService = tokenService;
     }
 
     public async Task<UserDto> RegisterAsync(RegisterInput input, CancellationToken ct = default)
     {
-        
-        Console.WriteLine("pass from service: "+ input.Passowrd);
-        Console.WriteLine("confirm pass from service: "+input.ConfirmPassowrd);
-        
         if (input.Passowrd != input.ConfirmPassowrd)
         {
             throw new ValidationException("Passwords do not match.");
         }
-
         var emailExists = await _authRepository.ExistsByEmailAsync(input.Email, ct);
 
         if (emailExists)
         {
             throw new ConflictException("Email already exists.");
         }
-
         var hashedPassword = _passwordService.Hash(input.Passowrd);
         Console.WriteLine(hashedPassword);
         var user = new User
@@ -45,12 +41,22 @@ public sealed class AuthService : IAuthService
             Email = input.Email,
             Hashed_Password = hashedPassword
         };
-
         var createdUser = await _authRepository.AddUserAsync(user, ct);
-
         return Convert(createdUser);
     }
 
+    public async Task<UserDto> LoginAsync(LoginInput input, CancellationToken ct=default)
+    {
+        var user = await _authRepository.GetUserByEmailAsync(input.Email, ct);
+
+        if (user is null || _passwordService.Verify(input.Password, user.Hashed_Password))
+        {
+            throw new UnauthorizedException("Invalid email or password.");
+        }
+        // var bhigbe = _tokenService.GenerateAccessToken(user);
+        return Convert(user);
+    }
+    
     private static UserDto Convert(User user)
     {
         return new UserDto

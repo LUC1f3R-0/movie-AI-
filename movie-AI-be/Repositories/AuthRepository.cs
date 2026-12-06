@@ -27,4 +27,9 @@ public sealed class AuthRepository : IAuthRepository
 
         return user;
     }
+
+    public async Task<User?> GetUserByEmailAsync(string email, CancellationToken ct = default)
+    {
+        return await _context.Users.FirstOrDefaultAsync(u => u.Email == email, ct);
+    }
 }

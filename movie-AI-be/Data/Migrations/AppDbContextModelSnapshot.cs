@@ -31,41 +31,59 @@ namespace movie_AI_be.Data.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<DateTimeOffset>("Created_atutc")
-                        .HasColumnType("timestamp with time zone");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<string>("Device_id")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.Property<string>("DeviceId")
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
 
-                    b.Property<string>("Device_name")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.Property<string>("DeviceName")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
 
                     b.Property<DateTimeOffset>("Expired_atutc")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("Ip_address")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.Property<string>("IpAddress")
+                        .HasMaxLength(45)
+                        .HasColumnType("character varying(45)");
 
-                    b.Property<string>("RefreshToken_Hashed")
+                    b.Property<string>("RefreshTokenHash")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<DateTimeOffset?>("Revoked_atutc")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<Guid>("SessionUuid")
-                        .HasColumnType("uuid");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasDefaultValueSql("gen_random_uuid()");
 
                     b.Property<DateTimeOffset>("Updated_atutc")
-                        .HasColumnType("timestamp with time zone");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<int>("UserId")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Expired_atutc");
+
+                    b.HasIndex("RefreshTokenHash")
+                        .IsUnique();
+
+                    b.HasIndex("SessionUuid")
+                        .IsUnique();
+
                     b.HasIndex("UserId");
 
-                    b.ToTable("Sessions");
+                    b.ToTable("sessions", (string)null);
                 });
 
             modelBuilder.Entity("movie_AI_BE.Entities.User", b =>
@@ -77,7 +95,9 @@ namespace movie_AI_be.Data.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<DateTimeOffset>("Created_atutc")
-                        .HasColumnType("timestamp with time zone");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -94,7 +114,7 @@ namespace movie_AI_be.Data.Migrations
                     b.Property<string>("Name")
                         .HasColumnType("text");
 
-                    b.Property<DateTimeOffset>("Otp_Expired_atutc")
+                    b.Property<DateTimeOffset?>("Otp_Expired_atutc")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Role")
@@ -105,7 +125,9 @@ namespace movie_AI_be.Data.Migrations
                         .HasColumnType("integer");
 
                     b.Property<DateTimeOffset>("Updated_atutc")
-                        .HasColumnType("timestamp with time zone");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<Guid>("UserUuid")
                         .ValueGeneratedOnAdd()

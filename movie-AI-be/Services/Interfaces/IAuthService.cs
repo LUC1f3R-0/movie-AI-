@@ -6,4 +6,8 @@ namespace movie_AI_BE.Service.Interface;
 public interface IAuthService
 {
     Task<UserDto> RegisterAsync(RegisterInput input, CancellationToken ct = default);
+
+    Task<UserDto> LoginAsync(LoginInput input, CancellationToken ct = default);
+
+    
 }

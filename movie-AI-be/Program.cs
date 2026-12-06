@@ -10,6 +10,7 @@ using movie_AI_BE.Security.Interface;
 using movie_AI_BE.Security.Services;
 using movie_AI_BE.Service.Interface;
 using movie_AI_BE.Services;
+using movie_AI_BE.Services.Security;
 
 // ==========================================
 // 1. CREATE BUILDER
@@ -53,6 +54,7 @@ builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 
 // 3.5 Security services
 builder.Services.AddScoped<IPasswordService, PasswordService>();
+builder.Services.AddScoped<ITokenService>(provider => new TokenService(builder.Configuration));
 // builder
 
 // 3.6 Application / Business services

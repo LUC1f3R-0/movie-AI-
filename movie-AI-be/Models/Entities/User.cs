@@ -15,7 +15,7 @@ public sealed class User
     public bool IsVerified { get; set; } = false;
     
     public DateTimeOffset? temp_otp_TimeOut { get; set; }
-    public DateTimeOffset Otp_Expired_atutc { get; set; }
+    public DateTimeOffset? Otp_Expired_atutc { get; set; }
     public DateTimeOffset Created_atutc { get; set; }
     public DateTimeOffset Updated_atutc { get; set; }
 

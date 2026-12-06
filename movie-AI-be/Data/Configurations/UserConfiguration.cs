@@ -33,11 +33,10 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
 
         builder.Property(u => u.temp_otp_TimeOut);
 
-        builder.Property(u => u.Otp_Expired_atutc).IsRequired();
+        builder.Property(u => u.Otp_Expired_atutc);
 
-        builder.Property(u => u.Created_atutc).IsRequired();
-
-        builder.Property(u => u.Updated_atutc).IsRequired();
+        builder.Property(u => u.Created_atutc).HasDefaultValueSql("CURRENT_TIMESTAMP").IsRequired();
         
+        builder.Property(u => u.Updated_atutc).HasDefaultValueSql("CURRENT_TIMESTAMP").IsRequired();
     }
 }
