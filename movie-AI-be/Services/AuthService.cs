@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+using System.Text;
 using movie_AI_BE.AuthenticationInputs;
 using movie_AI_BE.Entities;
 using movie_AI_BE.Exceptions;
@@ -13,12 +15,14 @@ public sealed class AuthService : IAuthService
     private readonly IAuthRepository _authRepository;
     private readonly IPasswordService _passwordService;
     private readonly ITokenService _tokenService;
+    private readonly ISessionRepository _sessionRepository;
     
-    public AuthService(IAuthRepository authRepository, IPasswordService passwordService, ITokenService tokenService)
+    public AuthService(IAuthRepository authRepository, IPasswordService passwordService, ITokenService tokenService, ISessionRepository sessionRepository)
     {
         _authRepository = authRepository;
         _passwordService = passwordService;
         _tokenService = tokenService;
+        _sessionRepository = sessionRepository;
     }
 
     public async Task<UserDto> RegisterAsync(RegisterInput input, CancellationToken ct = default)
@@ -42,22 +46,40 @@ public sealed class AuthService : IAuthService
             Hashed_Password = hashedPassword
         };
         var createdUser = await _authRepository.AddUserAsync(user, ct);
-        return Convert(createdUser);
+        return ConvertTo(createdUser);
     }
 
     public async Task<UserDto> LoginAsync(LoginInput input, CancellationToken ct=default)
     {
         var user = await _authRepository.GetUserByEmailAsync(input.Email, ct);
-
         if (user is null || _passwordService.Verify(input.Password, user.Hashed_Password))
         {
             throw new UnauthorizedException("Invalid email or password.");
         }
-        // var bhigbe = _tokenService.GenerateAccessToken(user);
-        return Convert(user);
+        var refreshToken = _tokenService.GenerateRefreshToken();
+        var refreshTokenHash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(refreshToken.Value)));
+
+        var now = DateTimeOffset.UtcNow;
+
+        var session = new Session
+        {
+            UserId = user.Id,
+            RefreshTokenHash = refreshTokenHash,
+
+            IpAddress = input.IpAddress,
+            DeviceId = input.DeviceId,
+            DeviceName = input.DeviceName,
+
+            Created_atutc = now,
+            Updated_atutc = now,
+            Expired_atutc = refreshToken.ExpiresAtUtc
+        };
+
+        var accessToken = _tokenService.GenerateAccessToken(user, session.SessionUuid);
+        await _sessionRepository.AddSessionAsync(session, ct);
     }
     
-    private static UserDto Convert(User user)
+    private static UserDto ConvertTo(User user)
     {
         return new UserDto
         (

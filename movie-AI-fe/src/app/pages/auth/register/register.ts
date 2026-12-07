@@ -58,8 +58,8 @@ export class Register
     }    
     this.authService.register(this.registerForm.getRawValue()).subscribe({
       next: (response) => {
-        const { success, message, data } = response; 
-        console.log(response);
+        const { success, message, data } = response;
+        
       },
       error: (err) => {
         const { success, message } = err.error

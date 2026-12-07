@@ -22,27 +22,22 @@ public sealed class TokenService : ITokenService
         if (string.IsNullOrWhiteSpace(_options.Issure)) throw new InvalidOperationException("issure Name is missing.");
         if (string.IsNullOrWhiteSpace(_options.Audience)) throw new InvalidOperationException("Audience Name is missing.");
     }
-    
+
     public IssuedToken GenerateAccessToken(User user, Guid sessionUuid)
     {
         var now = DateTimeOffset.UtcNow;
         var expiresAt = now.AddMinutes(_options.AccessTokenExpirationMinute);
-
         var claims = new List<Claim>
         {
             new(JwtRegisteredClaimNames.Sub, user.UserUuid.ToString()),
             new(JwtRegisteredClaimNames.Email, user.Email),
             new(ClaimTypes.Role, user.Role.ToString()),
             new("status", user.Status.ToString()),
-        
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-        
             new(JwtRegisteredClaimNames.Sid, sessionUuid.ToString())
         };
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_options.SecretKey));
-
         var creadentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-
         var jwt = new JwtSecurityToken(
             issuer: _options.Issure,
             audience: _options.Audience,
@@ -52,18 +47,14 @@ public sealed class TokenService : ITokenService
             signingCredentials: creadentials
         );
         var token = new JwtSecurityTokenHandler().WriteToken(jwt);
-
         return new IssuedToken(token, expiresAt);
     }
-// 
+
     public IssuedToken GenerateRefreshToken()
     {
         var bytes = RandomNumberGenerator.GetBytes(64);
-
         var token = Convert.ToBase64String(bytes);
-
         var expiresAt = DateTimeOffset.UtcNow.AddDays(_options.RefreshTokenExpirationDays);
-
         return new IssuedToken(token, expiresAt);
     }
 }
