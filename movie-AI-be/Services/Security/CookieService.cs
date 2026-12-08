@@ -37,5 +37,6 @@ public sealed class CookieService : ICookieService
         };
 
         response.Cookies.Append(_options.AccessTokenName, accessToken, refreshCookieOptions);
+        response.Cookies.Append(_options.RefreshTokenName, refreshToken, accessCookieOptions);        
     }
 }
