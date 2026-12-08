@@ -76,8 +76,8 @@ public sealed class AuthService : IAuthService
             Expired_atutc = refreshSecret.ExpiresAtUtc
         };
 
-        var accessToken = _tokenService.GenerateAccessToken(user, session.SessionUuid);
         await _sessionRepository.AddSessionAsync(session, ct);
+        var accessToken = _tokenService.GenerateAccessToken(user, session.SessionUuid);
 
         return new LoginResponse
         (

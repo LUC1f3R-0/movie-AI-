@@ -1,9 +1,10 @@
 using movie_AI_BE.Entities;
 using movie_AI_BE.Persistence;
+using movie_AI_BE.Repository.Interface;
 
 namespace movie_AI_BE.Repository;
 
-public sealed class SessionRepository
+public sealed class SessionRepository : ISessionRepository
 {
     private readonly AppDbContext _context;
     

@@ -51,6 +51,7 @@ builder.Services.AddHttpClient();
 
 // 3.4 Repository layer
 builder.Services.AddScoped<IAuthRepository, AuthRepository>();
+builder.Services.AddScoped<ISessionRepository, SessionRepository>();
 
 // 3.5 Security services
 builder.Services.AddScoped<IPasswordService, PasswordService>();

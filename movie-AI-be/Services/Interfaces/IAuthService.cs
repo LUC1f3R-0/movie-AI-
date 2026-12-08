@@ -8,7 +8,5 @@ public interface IAuthService
 {
     Task<UserDto> RegisterAsync(RegisterInput input, CancellationToken ct = default);
 
-    Task<LoginResponse> LoginAsync(LoginInput input, CancellationToken ct = default);
-
-    
+    Task<LoginResponse> LoginAsync(LoginInput input, CancellationToken ct = default);    
 }

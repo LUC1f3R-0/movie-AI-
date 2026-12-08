@@ -14,7 +14,7 @@ public sealed class CookieService : ICookieService
         _options = configuration.GetSection(AuthCookieOption.SectionName).Get<AuthCookieOption>() ?? throw new InvalidOperationException("Cookie configuration is missing");
     }
 
-    public  void SetAuthCookie(HttpResponse response, string accessToken, DateTimeOffset accessTokenExpires_at, string refreshToken, DateTimeOffset refreshTokenExpired_at)
+    public  void SetAuthCookie(HttpResponse response, string accessToken, DateTimeOffset accessTokenExpires_at, string refreshSecret, DateTimeOffset refreshTokenExpired_at)
     {
         var accessCookieOptions = new CookieOptions
         {
@@ -36,7 +36,7 @@ public sealed class CookieService : ICookieService
             Expires = refreshTokenExpired_at
         };
 
-        response.Cookies.Append(_options.AccessTokenName, accessToken, refreshCookieOptions);
-        response.Cookies.Append(_options.RefreshTokenName, refreshToken, accessCookieOptions);        
+        response.Cookies.Append(_options.AccessTokenName, accessToken, accessCookieOptions);
+        response.Cookies.Append(_options.RefreshTokenName, refreshSecret, refreshCookieOptions);
     }
 }
