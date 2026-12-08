@@ -4,7 +4,7 @@ import { LoginDetails, RegisterDetails } from '../Models/auth-model';
 import { Observable } from 'rxjs';
 import { APIResponse } from '../Models/response-model';
 import { User } from '../Models/user-model';
-import { environment } from '../../environments/environment.development';
+import { environment } from '../../environments/environment';
 
 @Service()
 export class AuthService {
