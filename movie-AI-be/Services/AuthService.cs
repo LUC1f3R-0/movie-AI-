@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using movie_AI_BE.AuthenticationInputs;
+using movie_AI_BE.AuthenticationResponses;
 using movie_AI_BE.Entities;
 using movie_AI_BE.Exceptions;
 using movie_AI_BE.Models.DTOs.Responses;
@@ -49,15 +50,15 @@ public sealed class AuthService : IAuthService
         return ConvertTo(createdUser);
     }
 
-    public async Task<UserDto> LoginAsync(LoginInput input, CancellationToken ct=default)
+    public async Task<LoginResponse> LoginAsync(LoginInput input, CancellationToken ct=default)
     {
         var user = await _authRepository.GetUserByEmailAsync(input.Email, ct);
         if (user is null || _passwordService.Verify(input.Password, user.Hashed_Password))
         {
             throw new UnauthorizedException("Invalid email or password.");
         }
-        var refreshToken = _tokenService.GenerateRefreshToken();
-        var refreshTokenHash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(refreshToken.Value)));
+        var refreshSecret = _tokenService.GenerateRefreshToken();
+        var refreshTokenHash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(refreshSecret.Value)));
 
         var now = DateTimeOffset.UtcNow;
 
@@ -72,11 +73,27 @@ public sealed class AuthService : IAuthService
 
             Created_atutc = now,
             Updated_atutc = now,
-            Expired_atutc = refreshToken.ExpiresAtUtc
+            Expired_atutc = refreshSecret.ExpiresAtUtc
         };
 
         var accessToken = _tokenService.GenerateAccessToken(user, session.SessionUuid);
         await _sessionRepository.AddSessionAsync(session, ct);
+
+        return new LoginResponse
+        (
+            user.UserUuid,
+            user.Name,
+            user.Email,
+            user.Role,
+            user.Status,
+            user.IsVerified,
+
+            accessToken.Value,
+            refreshSecret.Value,
+
+            accessToken.ExpiresAtUtc,
+            refreshSecret.ExpiresAtUtc
+        );
     }
     
     private static UserDto ConvertTo(User user)

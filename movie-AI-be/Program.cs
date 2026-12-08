@@ -55,6 +55,7 @@ builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 // 3.5 Security services
 builder.Services.AddScoped<IPasswordService, PasswordService>();
 builder.Services.AddScoped<ITokenService>(provider => new TokenService(builder.Configuration));
+builder.Services.AddScoped<ICookieService>(provider => new CookieService(builder.Configuration));
 // builder
 
 // 3.6 Application / Business services
