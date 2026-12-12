@@ -5,6 +5,9 @@ using movie_AI_BE.AuthenticationInputs;
 using movie_AI_BE.Service.Interface;
 using movie_AI_BE.Models.DTOs.Responses;
 using movie_AI_BE.Security.Interface;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using movie_AI_BE.Services.Interface;
 
 namespace movie_AI_BE.Controller;
 
@@ -14,11 +17,26 @@ public sealed class AuthController : ControllerBase
 {
     private readonly IAuthService _authService;
     private readonly ICookieService _cookieService;
-    
-    public AuthController(IAuthService authService, ICookieService cookieService)
+    private readonly ITokenRefreshService _tokenRefreshService;
+
+    public AuthController(IAuthService authService, ICookieService cookieService, ITokenRefreshService tokenRefreshService)
     {
         _authService = authService;
         _cookieService = cookieService;
+        _tokenRefreshService = tokenRefreshService;
+    }
+
+    [Authorize]
+    [HttpGet("me")]
+    public IActionResult Me()
+    {
+        return Ok(new
+        {
+            UserUuid = User.FindFirstValue("sub"),
+            Email = User.FindFirstValue("email"),
+            Role = User.FindFirstValue("role"),
+            Status = User.FindFirstValue("status")
+        });
     }
     
     [HttpPost("login")]
@@ -69,6 +87,37 @@ public sealed class AuthController : ControllerBase
             Success = true,
             Message = "Registreation success.",
             Data = user
+        });
+    }
+
+    [HttpPost("refresh")]
+    public async Task<IActionResult> Refresh(CancellationToken ct)
+    {
+        var refreshToken = Request.Cookies["refresh_token"];
+        var refreshed = await _tokenRefreshService.RefreshToken(refreshToken!, ct);
+
+        _cookieService.SetAuthCookie
+        (
+            Response,
+            refreshed.AccessToken,
+            refreshed.AccessTokenExpiresAt,
+            refreshed.RefreshToken,
+            refreshed.RefreshTokenExpiresAt
+        );
+
+        return StatusCode(StatusCodes.Status200OK, new ApiResponses<UserDto>
+        {
+            Success = true,
+            Message = "login Success",
+            Data = new UserDto
+            (
+                refreshed.UserUuid,
+                refreshed.Name,
+                refreshed.Email,
+                refreshed.Role,
+                refreshed.Status,
+                refreshed.IsVerified
+            )
         });
     }
 }

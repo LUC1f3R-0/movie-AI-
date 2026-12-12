@@ -12,6 +12,7 @@ namespace movie_AI_BE.Services.Security;
 public sealed class TokenService : ITokenService
 {
     private readonly JwtOptions _options;
+    
 
     public TokenService (IConfiguration configuration)
     {
@@ -55,6 +56,14 @@ public sealed class TokenService : ITokenService
         var bytes = RandomNumberGenerator.GetBytes(64);
         var token = Convert.ToBase64String(bytes);
         var expiresAt = DateTimeOffset.UtcNow.AddDays(_options.RefreshTokenExpirationDays);
+        return new IssuedToken(token, expiresAt);
+    }
+
+    public IssuedToken GenerateRefreshToken(DateTimeOffset expiresAtUtc)
+    {
+        var bytes = RandomNumberGenerator.GetBytes(64);
+        var token = Convert.ToBase64String(bytes);
+        var expiresAt = expiresAtUtc;
         return new IssuedToken(token, expiresAt);
     }
 }

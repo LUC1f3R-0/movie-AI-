@@ -9,5 +9,7 @@ public interface IAuthRepository
 
     Task<User> AddUserAsync(User user, CancellationToken ct = default);
 
-    Task<User?> GetUserByEmailAsync(string email, CancellationToken ct = default); 
+    Task<User?> GetUserByEmailAsync(string email, CancellationToken ct = default);
+
+    Task<User?> GetUserById(int userId, CancellationToken ct = default);
 }

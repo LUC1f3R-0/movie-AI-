@@ -10,6 +10,7 @@ using movie_AI_BE.Security.Interface;
 using movie_AI_BE.Security.Services;
 using movie_AI_BE.Service.Interface;
 using movie_AI_BE.Services;
+using movie_AI_BE.Services.Interface;
 using movie_AI_BE.Services.Security;
 
 // ==========================================
@@ -57,6 +58,7 @@ builder.Services.AddScoped<ISessionRepository, SessionRepository>();
 builder.Services.AddScoped<IPasswordService, PasswordService>();
 builder.Services.AddScoped<ITokenService>(provider => new TokenService(builder.Configuration));
 builder.Services.AddScoped<ICookieService>(provider => new CookieService(builder.Configuration));
+builder.Services.AddScoped<ITokenRefreshService, TokenRefreshService>();
 // builder
 
 // 3.6 Application / Business services
@@ -64,6 +66,8 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 
 // CORS
 builder.Services.AddCorsConfiguration(builder.Configuration);
+
+builder.Services.AddJwtConfiguration(builder.Configuration);
 
 builder.Services.AddHostedService<StartupInitializer>();
 
@@ -94,6 +98,8 @@ app.UseHttpsRedirection();
 app.UseRouting();
 
 app.UseCors("AngularClient");
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.UseMiddleware<ApiKeyMiddleware>();
 

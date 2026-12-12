@@ -35,14 +35,16 @@ export class Login {
     this.authService.login(this.loginForm.getRawValue()).subscribe({
       next: (response) => {
         const { success, message, data } = response;
-  
+
+        this.authService.me();
+        
         if (!success) {
           console.error(message);
           return;
         }
   
         // Handle successful login
-        console.log('Login successful:', data);
+        // console.log('Login successful:', data);
       },
   
       error: (err) => {
@@ -50,6 +52,9 @@ export class Login {
           'Login failed:',
           err.error?.message ?? 'Something went wrong'
         );
+      },
+      complete: ()=> {
+        
       }
     });
   }

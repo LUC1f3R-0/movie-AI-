@@ -7,6 +7,8 @@ import { Login } from './pages/auth/login/login';
 import { Register } from './pages/auth/register/register';
 import { Movies } from './pages/movies/movies';
 import { TvShows } from './pages/tv-shows/tv-shows';
+import { Dashboard } from './pages/dashboard/dashboard';
+import { authGueardGuard } from './guards/auth-gueard-guard';
 
 export const routes: Routes = [
   {
@@ -21,5 +23,10 @@ export const routes: Routes = [
     ],
   },
   { path: 'login', component: Login },
-  { path: 'register', component: Register }
+  { path: 'register', component: Register },
+  {
+    path: 'dashboard',
+    canActivate: [authGueardGuard],
+    loadComponent: () => import('./pages/dashboard/dashboard').then(m => m.Dashboard)
+  },  
 ];

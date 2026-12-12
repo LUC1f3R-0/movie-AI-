@@ -39,7 +39,7 @@ public sealed class AuthService : IAuthService
             throw new ConflictException("Email already exists.");
         }
         var hashedPassword = _passwordService.Hash(input.Passowrd);
-        Console.WriteLine(hashedPassword);
+        
         var user = new User
         {
             Name = input.Name ?? string.Empty,
@@ -50,7 +50,7 @@ public sealed class AuthService : IAuthService
         return ConvertTo(createdUser);
     }
 
-    public async Task<LoginResponse> LoginAsync(LoginInput input, CancellationToken ct=default)
+    public async Task<LoginResponse> LoginAsync(LoginInput input, CancellationToken ct   = default)
     {
         var user = await _authRepository.GetUserByEmailAsync(input.Email, ct);
         if (user is null || _passwordService.Verify(input.Password, user.Hashed_Password))
@@ -94,6 +94,12 @@ public sealed class AuthService : IAuthService
             accessToken.ExpiresAtUtc,
             refreshSecret.ExpiresAtUtc
         );
+    }
+
+    public async Task RefreshAsync(string token, CancellationToken ct = default)
+    {
+        
+        return;
     }
     
     private static UserDto ConvertTo(User user)

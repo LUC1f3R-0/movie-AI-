@@ -67,7 +67,6 @@ public sealed class ApiKeyMiddleware
     private static async Task UnauthorizedResponse(HttpContext context) 
     {
         context.Response.StatusCode = StatusCodes.Status401Unauthorized;
-        Console.WriteLine("running");
         await context.Response.WriteAsJsonAsync(new ApiResponses<object> 
         { 
             Success = false, 

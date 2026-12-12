@@ -13,4 +13,6 @@ public interface ITokenService
     IssuedToken GenerateAccessToken(User user, Guid sessionUuid);
 
     IssuedToken GenerateRefreshToken();
+
+    IssuedToken GenerateRefreshToken(DateTimeOffset expiresAtUtc);
 }
