@@ -63,7 +63,6 @@ export class Register
       },
       error: (err) => {
         const { success, message } = err.error
-        console.log(message);
       }
     })
   }

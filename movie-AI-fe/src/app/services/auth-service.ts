@@ -15,10 +15,9 @@ export class AuthService {
 
   me(): Observable<User> {
     return this.http.get<User>(`${environment.baseUrl}/auth/me`).pipe(
-      tap(user => {
-        this.currentUser.set(user);
-        console.log(this.currentUser);
-      }),
+
+      tap(user => { this.currentUser.set(user) }),
+      
       catchError(error => {
         this.currentUser.set(null);
         return throwError(() => error);
@@ -27,7 +26,6 @@ export class AuthService {
   }
 
   refresh(): Observable<unknown> {
-    console.log("runs the refresh");
     return this.http.post(`${environment.baseUrl}/auth/refresh`, {});
   }
 

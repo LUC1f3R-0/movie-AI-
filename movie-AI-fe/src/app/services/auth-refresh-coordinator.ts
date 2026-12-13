@@ -18,7 +18,6 @@ export class AuthRefreshCoordinator {
         })
       );
     }
-    console.log("refreshed ran");
     return this.refreshRequest$;
   }
 }

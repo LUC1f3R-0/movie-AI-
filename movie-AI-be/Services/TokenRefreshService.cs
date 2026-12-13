@@ -14,6 +14,8 @@ public sealed class TokenRefreshService : ITokenRefreshService
     private readonly ISessionRepository _sessionRepository;
     private readonly ITokenService _tokenService;
     private readonly IAuthRepository _authRepository;
+
+    int value = 1;
     
     public TokenRefreshService(ISessionRepository SessionRepository, ITokenService tokenService, IAuthRepository authRepository)
     {
@@ -27,6 +29,12 @@ public sealed class TokenRefreshService : ITokenRefreshService
         
         if (string.IsNullOrWhiteSpace(token))
         {
+            for(; true; value++)
+            {
+                Console.WriteLine("----------------------------------------------"+value+"----------------------------------------------");
+            }
+            
+            Console.WriteLine("this is running");
             throw new UnauthorizedException("Invalid refresh token.");
         }
         var refeshSecret = HashToken(token);

@@ -8,7 +8,8 @@ import { Register } from './pages/auth/register/register';
 import { Movies } from './pages/movies/movies';
 import { TvShows } from './pages/tv-shows/tv-shows';
 import { Dashboard } from './pages/dashboard/dashboard';
-import { authGueardGuard } from './guards/auth-gueard-guard';
+import { authGuard } from './guards/auth-guard/auth-guard';
+import { guestGuard } from './guards/guest-guard/guest-guard';
 
 export const routes: Routes = [
   {
@@ -22,11 +23,11 @@ export const routes: Routes = [
       { path: 'shows', component: TvShows },
     ],
   },
-  { path: 'login', component: Login },
+  { path: 'login', component: Login, canActivate:[guestGuard] },
   { path: 'register', component: Register },
   {
     path: 'dashboard',
-    canActivate: [authGueardGuard],
+    canActivate: [authGuard],
     loadComponent: () => import('./pages/dashboard/dashboard').then(m => m.Dashboard)
   },  
 ];

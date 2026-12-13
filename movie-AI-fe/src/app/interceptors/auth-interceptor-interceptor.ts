@@ -19,28 +19,21 @@ export const authInterceptorInterceptor: HttpInterceptorFn = (request, next) => 
   const isExcludedEndpoint = excludedEndpoints.some(endpoint =>
     request.url.includes(endpoint)
   );
-  console.log("request: ", request);
   return next(request).pipe(
 
     catchError((error: HttpErrorResponse) => {
 
-      console.log('Default Error:', error.status);
-
+      console.log("error", error.status);
       if (error.status !== 401 || isExcludedEndpoint) {
-        console.log('Not eligible for refresh:', error.status);
         return throwError(() => error);
       }
 
-      console.log('401 detected. Starting refresh...');
-
       return refreshCoordinator.refreshOnce().pipe(
         switchMap(() => {
-          console.log('Refresh successful. Retrying original request.');
           return next(request);
         }),
 
         catchError((refreshError: unknown) => {
-          console.log('Refresh failed:', refreshError);
           void router.navigateByUrl('/login');
           return throwError(() => refreshError);
         })

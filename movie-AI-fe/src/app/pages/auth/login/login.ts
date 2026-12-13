@@ -44,7 +44,6 @@ export class Login {
         }
   
         // Handle successful login
-        // console.log('Login successful:', data);
       },
   
       error: (err) => {
