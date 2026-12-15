@@ -30,13 +30,13 @@ public sealed class AuthService : IAuthService
     {
         if (input.Passowrd != input.ConfirmPassowrd)
         {
-            throw new ValidationException("Passwords do not match.");
+            throw new ValidationException("Passwords do not match.", AppErrorCodes.PasswordMismatch);
         }
         var emailExists = await _authRepository.ExistsByEmailAsync(input.Email, ct);
 
         if (emailExists)
         {
-            throw new ConflictException("Email already exists.");
+            throw new ConflictException("Email already exists.", AppErrorCodes.EmailAlreadyExists);
         }
         var hashedPassword = _passwordService.Hash(input.Passowrd);
         
@@ -53,9 +53,9 @@ public sealed class AuthService : IAuthService
     public async Task<LoginResponse> LoginAsync(LoginInput input, CancellationToken ct   = default)
     {
         var user = await _authRepository.GetUserByEmailAsync(input.Email, ct);
-        if (user is null || _passwordService.Verify(input.Password, user.Hashed_Password))
+        if (user is null || !_passwordService.Verify(input.Password, user.Hashed_Password))
         {
-            throw new UnauthorizedException("Invalid email or password.");
+            throw new UnauthorizedException("Invalid email or password.", AppErrorCodes.InvalidCredentials);
         }
         var refreshSecret = _tokenService.GenerateRefreshToken();
         var refreshTokenHash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(refreshSecret.Value)));

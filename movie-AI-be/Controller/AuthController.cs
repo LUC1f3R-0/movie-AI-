@@ -105,6 +105,7 @@ public sealed class AuthController : ControllerBase
             refreshed.RefreshTokenExpiresAt
         );
 
+        Console.WriteLine("runs this");
         return StatusCode(StatusCodes.Status200OK, new ApiResponses<UserDto>
         {
             Success = true,

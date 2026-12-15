@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../../services/auth-service';
@@ -9,8 +9,12 @@ import { AuthService } from '../../../services/auth-service';
   styleUrl: './login.css',
   templateUrl: './login.html',
 })
-export class Login {
+export class Login implements OnInit {
 
+  ngOnInit(): void {
+    console.log("run the loing");
+  }
+  
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
 

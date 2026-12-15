@@ -14,19 +14,26 @@ export class AuthService {
   readonly currentUser = signal<User | null>(null);
 
   me(): Observable<User> {
-    return this.http.get<User>(`${environment.baseUrl}/auth/me`).pipe(
-
-      tap(user => { this.currentUser.set(user) }),
-      
-      catchError(error => {
+    console.log('Sending me request');
+  
+    return this.http.get<User>(`${environment.baseUrl}/auth/me`,).pipe(
+  
+      tap((user) => {
+        this.currentUser.set(user);
+      }),
+  
+      catchError((error) => {
         this.currentUser.set(null);
         return throwError(() => error);
       })
+  
     );
   }
-
+  
   refresh(): Observable<unknown> {
-    return this.http.post(`${environment.baseUrl}/auth/refresh`, {});
+    console.log('Sending refresh request');
+    return this.http.post(`${environment.baseUrl}/auth/refresh`, {},);
+    
   }
 
   

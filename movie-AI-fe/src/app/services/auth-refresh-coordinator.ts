@@ -10,14 +10,28 @@ export class AuthRefreshCoordinator {
   private refreshRequest$: Observable<unknown> | null = null;
 
   refreshOnce(): Observable<unknown> {
+
+    console.log('Refresh coordinator triggered');
+
     if (!this.refreshRequest$) {
-      this.refreshRequest$ = defer(() => this.authService.refresh()).pipe(
-        finalize(() => { this.refreshRequest$ = null; }),
+
+      console.log('Creating a new refresh request');
+
+      this.refreshRequest$ = this.authService.refresh().pipe(
+
+        finalize(() => {
+          console.log('Refresh request completed. Resetting coordinator.');
+          this.refreshRequest$ = null;
+        }),
+
         shareReplay({
-          bufferSize: 1, refCount: false
+          bufferSize: 1,
+          refCount: false
         })
+
       );
     }
+
     return this.refreshRequest$;
   }
 }
