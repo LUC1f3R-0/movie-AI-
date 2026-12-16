@@ -11,16 +11,13 @@ export class AuthRefreshCoordinator {
 
   refreshOnce(): Observable<unknown> {
 
-    console.log('Refresh coordinator triggered');
 
     if (!this.refreshRequest$) {
 
-      console.log('Creating a new refresh request');
 
       this.refreshRequest$ = this.authService.refresh().pipe(
 
         finalize(() => {
-          console.log('Refresh request completed. Resetting coordinator.');
           this.refreshRequest$ = null;
         }),
 

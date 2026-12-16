@@ -14,7 +14,6 @@ export const authGuard: CanActivateFn = (route, state) => {
 
     catchError((error) => {
 
-      console.log('AuthGuard received error:', error);
 
       if (error.status === 401) {
 

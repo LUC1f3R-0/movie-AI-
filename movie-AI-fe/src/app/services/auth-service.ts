@@ -14,7 +14,6 @@ export class AuthService {
   readonly currentUser = signal<User | null>(null);
 
   me(): Observable<User> {
-    console.log('Sending me request');
   
     return this.http.get<User>(`${environment.baseUrl}/auth/me`,).pipe(
   
@@ -31,7 +30,6 @@ export class AuthService {
   }
   
   refresh(): Observable<unknown> {
-    console.log('Sending refresh request');
     return this.http.post(`${environment.baseUrl}/auth/refresh`, {},);
     
   }

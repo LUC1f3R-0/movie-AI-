@@ -28,15 +28,16 @@ public sealed class AuthController : ControllerBase
 
     [Authorize]
     [HttpGet("me")]
-    public IActionResult Me()
+    public async Task<IActionResult> Me(CancellationToken ct)
     {
-        return Ok(new
-        {
-            UserUuid = User.FindFirstValue("sub"),
-            Email = User.FindFirstValue("email"),
-            Role = User.FindFirstValue("role"),
-            Status = User.FindFirstValue("status")
-        });
+        var userUuid = User.FindFirstValue("sub");
+
+        if (string.IsNullOrWhiteSpace(userUuid))
+            return Unauthorized();
+
+        var user = await _authService.GetCurrentUserAsync(userUuid, ct);    
+        
+        return Ok(user);
     }
     
     [HttpPost("login")]

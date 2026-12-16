@@ -49,23 +49,17 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         return throwError(() => error);
       }
 
-      console.log('Access token error:', apiError?.code);
 
       // Coordinate the refresh operation.
       return refreshCoordinator.refreshOnce().pipe(
 
         switchMap(() => {
 
-          console.log('Refresh successful. Retrying original request.');
 
           // Retry the original request.
           return next(req);
-
         })
-
       );
-
     })
-
   );
 };

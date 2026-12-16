@@ -12,6 +12,5 @@ export class Dashboard implements OnInit
   private readonly authService = inject(AuthService);
   
   ngOnInit(): void {
-    console.log("runs");
   }
 }

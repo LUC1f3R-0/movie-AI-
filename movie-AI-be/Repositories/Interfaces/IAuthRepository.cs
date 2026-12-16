@@ -12,4 +12,6 @@ public interface IAuthRepository
     Task<User?> GetUserByEmailAsync(string email, CancellationToken ct = default);
 
     Task<User?> GetUserById(int userId, CancellationToken ct = default);
+
+    Task<User?> GetUserByUuidAsync(Guid useruuid, CancellationToken ct = default);
 }

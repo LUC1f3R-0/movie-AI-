@@ -32,9 +32,14 @@ public sealed class AuthRepository : IAuthRepository
     {
         return await _context.Users.FirstOrDefaultAsync(u => u.Email == email, ct);
     }
-    
+
     public async Task<User?> GetUserById(int userId, CancellationToken ct = default)
     {
         return await _context.Users.FirstOrDefaultAsync(u => u.Id == userId, ct);
+    }
+
+    public async Task<User?> GetUserByUuidAsync(Guid useruuid, CancellationToken ct = default)
+    {
+        return await _context.Users.FirstOrDefaultAsync(u => u.UserUuid == useruuid, ct);
     }
 }

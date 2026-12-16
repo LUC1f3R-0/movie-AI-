@@ -12,7 +12,6 @@ import { AuthService } from '../../../services/auth-service';
 export class Login implements OnInit {
 
   ngOnInit(): void {
-    console.log("run the loing");
   }
   
   private fb = inject(FormBuilder);
