@@ -2,6 +2,7 @@ import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { catchError, switchMap, throwError } from 'rxjs';
 import { AuthRefreshCoordinator } from '../services/auth-refresh-coordinator';
+import { AuthService } from '../services/auth-service';
 import { AuthErrorCodes } from '../core/constants/auth-error-codes';
 
 interface ApiErrorResponse {
@@ -12,8 +13,8 @@ interface ApiErrorResponse {
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   const refreshCoordinator = inject(AuthRefreshCoordinator);
+  const authService = inject(AuthService);
 
-  // Endpoints that must never initiate a refresh.
   const excludedEndpoints = [
     '/auth/login',
     '/auth/register',
@@ -43,21 +44,27 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         error.status === 401 &&
         refreshableCodes.includes(apiError?.code ?? '');
 
-      // Ignore non-401 errors, unrelated 401 errors,
-      // and excluded authentication endpoints.
       if (isExcludedEndpoint || !shouldRefresh) {
         return throwError(() => error);
       }
 
-
-      // Coordinate the refresh operation.
       return refreshCoordinator.refreshOnce().pipe(
 
         switchMap(() => {
-
-
-          // Retry the original request.
+          // Retry the original request after token rotation.
           return next(req);
+        }),
+
+        catchError(refreshError => {
+
+          if (
+            refreshError instanceof HttpErrorResponse &&
+            refreshError.status === 401
+          ) {
+            authService.clearCurrentUser();
+          }
+
+          return throwError(() => refreshError);
         })
       );
     })

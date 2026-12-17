@@ -1,17 +1,16 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { AuthService } from '../../services/auth-service';
-import { catchError, map, of } from 'rxjs';
 
-export const guestGuard: CanActivateFn = (route, state) => {
+import { AuthService } from '../../services/auth-service';
+
+export const guestGuard: CanActivateFn = () => {
 
   const authService = inject(AuthService);
   const router = inject(Router);
 
-  return authService.me().pipe(
-    map(() =>
-      router.createUrlTree(['/dashboard'])),
+  if (authService.currentUser()) {
+    return router.createUrlTree(['/dashboard']);
+  }
 
-     catchError(() => of(true))
-  );
+  return true;
 };

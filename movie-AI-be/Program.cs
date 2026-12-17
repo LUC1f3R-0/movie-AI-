@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using movie_AI_be.Extensions;
+using movie_AI_BE.Authorization;
 using movie_AI_BE.Exceptions;
 using movie_AI_BE.Extensions;
 using movie_AI_BE.Middleware;
@@ -68,6 +69,7 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddCorsConfiguration(builder.Configuration);
 
 builder.Services.AddJwtConfiguration(builder.Configuration);
+builder.Services.AddAuthorizationPolicies();
 
 builder.Services.AddHostedService<StartupInitializer>();
 

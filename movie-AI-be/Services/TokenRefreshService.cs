@@ -14,8 +14,6 @@ public sealed class TokenRefreshService : ITokenRefreshService
     private readonly ISessionRepository _sessionRepository;
     private readonly ITokenService _tokenService;
     private readonly IAuthRepository _authRepository;
-
-    int value = 0;
     
     public TokenRefreshService(ISessionRepository SessionRepository, ITokenService tokenService, IAuthRepository authRepository)
     {
@@ -33,9 +31,14 @@ public sealed class TokenRefreshService : ITokenRefreshService
         }
         var refeshSecret = HashToken(token);
         var session = await _sessionRepository.GetSessionByHashAsync(refeshSecret, ct);
-        if (session is null || session.Revoked_atutc is not null || session.Expired_atutc <= DateTimeOffset.UtcNow)
+        if (session is null || session.Revoked_atutc is not null)
         {
-            throw new UnauthorizedException("Invalid or Expired token.", AuthErrorCodes.AccessTokenInvalid);
+            throw new UnauthorizedException("Refresh token is invalid.", AuthErrorCodes.RefreshTokenInvalid);
+        }
+        
+        if (session.Expired_atutc <= DateTimeOffset.UtcNow)
+        {
+            throw new UnauthorizedException("Refresh token has expired.", AuthErrorCodes.RefreshTokenExpired);
         }
 
         var newRefreshedToken = _tokenService.GenerateRefreshToken(session.Expired_atutc);

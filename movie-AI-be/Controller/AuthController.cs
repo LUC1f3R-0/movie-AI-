@@ -31,12 +31,7 @@ public sealed class AuthController : ControllerBase
     public async Task<IActionResult> Me(CancellationToken ct)
     {
         var userUuid = User.FindFirstValue("sub");
-
-        if (string.IsNullOrWhiteSpace(userUuid))
-            return Unauthorized();
-
-        var user = await _authService.GetCurrentUserAsync(userUuid, ct);    
-        
+        var user = await _authService.GetCurrentUserAsync(userUuid, ct);
         return Ok(user);
     }
     

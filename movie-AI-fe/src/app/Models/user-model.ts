@@ -1,11 +1,10 @@
 export interface User {
-  uuid: string,
-  name?: string,
-  userName: string,
-  email: string,
-  role: RolesType,
-  status: Statustype,
-  verified: boolean 
+  userUuid: string;
+  name: string | null;
+  email: string;
+  role: RolesType;
+  status: Statustype;
+  isVerified: boolean;
 }
   
 export enum RolesType{

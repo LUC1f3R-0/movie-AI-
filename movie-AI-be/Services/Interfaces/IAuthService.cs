@@ -10,5 +10,5 @@ public interface IAuthService
 
     Task<LoginResponse> LoginAsync(LoginInput input, CancellationToken ct = default);
 
-    Task<UserDto> GetCurrentUserAsync(string userUuid, CancellationToken ct = default);  
+    Task<UserDto> GetCurrentUserAsync(string? userUuid, CancellationToken ct = default);  
 }

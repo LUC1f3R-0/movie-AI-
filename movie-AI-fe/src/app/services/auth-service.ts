@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Service, signal } from '@angular/core';
 import { LoginDetails, RegisterDetails } from '../Models/auth-model';
 import { catchError, Observable, tap, throwError } from 'rxjs';
@@ -13,27 +13,39 @@ export class AuthService {
 
   readonly currentUser = signal<User | null>(null);
 
+
+  clearCurrentUser(): void {
+    this.currentUser.set(null);
+  }
+  
   me(): Observable<User> {
+    return this.http.get<User>(`${environment.baseUrl}/auth/me`).pipe(
   
-    return this.http.get<User>(`${environment.baseUrl}/auth/me`,).pipe(
+        tap(user => {
+          this.currentUser.set(user);
+        }),
   
-      tap((user) => {
-        this.currentUser.set(user);
-      }),
+        catchError((error: HttpErrorResponse) => {
   
-      catchError((error) => {
-        this.currentUser.set(null);
-        return throwError(() => error);
+          if (error.status === 401) {
+            this.currentUser.set(null);
+          }
+  
+          return throwError(() => error);
+        })
+      );
+    }
+
+  
+  refresh(): Observable<APIResponse<User>> {
+    return this.http.post<APIResponse<User>>(`${environment.baseUrl}/auth/refresh`, {}).pipe(
+      tap(response => {
+        if (response.success && response.data) {
+          this.currentUser.set(response.data);
+        }
       })
-  
     );
   }
-  
-  refresh(): Observable<unknown> {
-    return this.http.post(`${environment.baseUrl}/auth/refresh`, {},);
-    
-  }
-
   
   login(request: LoginDetails): Observable<APIResponse<User>> {
     return this.http.post<APIResponse<User>>(`${environment.baseUrl}/auth/login`, request);

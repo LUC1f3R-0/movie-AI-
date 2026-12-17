@@ -96,11 +96,17 @@ public sealed class AuthService : IAuthService
         );
     }
 
-    public async Task<UserDto> GetCurrentUserAsync(string userUuid, CancellationToken ct = default)
+    public async Task<UserDto> GetCurrentUserAsync(string? userUuid, CancellationToken ct = default)
     {
+        
+        if (string.IsNullOrWhiteSpace(userUuid))
+        {
+            throw new UnauthorizedException("User identity is missing.", AppErrorCodes.AccessTokenInvalid);
+        }
+    
         if (!Guid.TryParse(userUuid, out var guidUuid))
         {
-            throw new UnauthorizedException("Invalid user identity.",AppErrorCodes.AccessTokenInvalid);
+            throw new UnauthorizedException("Invalid user identity.", AppErrorCodes.AccessTokenInvalid);
         }
     
         var user = await _authRepository.GetUserByUuidAsync(guidUuid, ct);

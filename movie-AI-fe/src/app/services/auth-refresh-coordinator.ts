@@ -6,17 +6,14 @@ import { AuthService } from './auth-service';
 export class AuthRefreshCoordinator {
 
   private readonly authService = inject(AuthService);
-
   private refreshRequest$: Observable<unknown> | null = null;
 
   refreshOnce(): Observable<unknown> {
 
-
     if (!this.refreshRequest$) {
 
-
-      this.refreshRequest$ = this.authService.refresh().pipe(
-
+      this.refreshRequest$ = defer(() => this.authService.refresh()).pipe(
+        
         finalize(() => {
           this.refreshRequest$ = null;
         }),
@@ -25,10 +22,8 @@ export class AuthRefreshCoordinator {
           bufferSize: 1,
           refCount: false
         })
-
       );
     }
-
     return this.refreshRequest$;
   }
 }
