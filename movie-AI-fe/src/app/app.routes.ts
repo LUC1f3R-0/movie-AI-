@@ -1,22 +1,23 @@
 import { Routes } from '@angular/router';
-import { Home } from './pages/home/home';
-import { Contact } from './pages/contact/contact';
-import { About } from './pages/about/about';
-import { Navbar } from './shared/navbar/navbar';
-import { Login } from './pages/auth/login/login';
-import { Register } from './pages/auth/register/register';
-import { Movies } from './pages/movies/movies';
-import { TvShows } from './pages/tv-shows/tv-shows';
-import { authGuard } from './guards/auth-guard/auth-guard';
-import { guestGuard } from './guards/guest-guard/guest-guard';
-import { RolesType } from './Models/user-model';
+import { Home } from './features/home/home';
+import { Contact } from './features/contact/contact';
+import { About } from './features/about/about';
+import { Login } from './features/auth/login/login';
+import { Register } from './features/auth/register/register';
+import { Movies } from './features/movies/movies';
+import { TvShows } from './features/tv-shows/tv-shows';
+import { authGuard } from './core/guards/auth-guard/auth-guard';
+import { guestGuard } from './core/guards/guest-guard/guest-guard';
+import { RolesType } from './shared/Models/user-model';
+import { AdminLayout } from './layouts/admin-layout/admin-layout';
+import { MemberLayout } from './layouts/member-layout/member-layout';
+import { PublicLayout } from './layouts/public-layout/public-layout';
 
 export const routes: Routes = [
 
-  // Public routes
   {
     path: '',
-    component: Navbar,
+    component: PublicLayout,
     children: [
       { path: '', component: Home },
       { path: 'contact', component: Contact },
@@ -26,34 +27,22 @@ export const routes: Routes = [
     ],
   },
 
-  // Authentication
-  {
-    path: 'login',
-    component: Login,
-    canActivate: [guestGuard]
-  },
+  { path: 'login', component: Login, canActivate: [guestGuard] },
+
+  { path: 'register', component: Register },
 
   {
-    path: 'register',
-    component: Register
-  },
-
-  // Admin
-  {
-    path: 'admin/dashboard',
+    path: 'admin',
+    component: AdminLayout,
+    canActivate: [authGuard],
     data: { role: RolesType.Admin },
-    canActivate: [authGuard],
-    loadComponent: () =>
-      import('./pages/dashboard/dashboard')
-        .then(m => m.Dashboard)
+    loadChildren: () => import('./features/admin/admin.routes').then(A => A.ADMIN_ROUTES)
   },
   {
-    path: 'member/dashboard',
-    data: { role: RolesType.Member },
+    path: 'member',
+    component: MemberLayout,
     canActivate: [authGuard],
-    loadComponent: () =>
-      import('./pages/dashboard/dashboard')
-        .then(m => m.Dashboard)
+    data: { role: RolesType.Member },
+    loadChildren: () => import('./features/member/member.routes').then(M => M.MEMBER_ROUTES)
   }
-
 ];

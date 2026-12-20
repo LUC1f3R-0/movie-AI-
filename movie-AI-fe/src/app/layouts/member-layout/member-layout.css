@@ -1,0 +1,12 @@
+.member-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+aside {
+  width: 250px;
+}
+
+main {
+  flex: 1;
+}

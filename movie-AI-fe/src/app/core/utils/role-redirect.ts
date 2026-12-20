@@ -1,5 +1,5 @@
 import { Router } from '@angular/router';
-import { RolesType, User } from '../../Models/user-model';
+import { RolesType, User } from '../../shared/Models/user-model';
 
 
 export function redirectByRole(router: Router, user: User) {

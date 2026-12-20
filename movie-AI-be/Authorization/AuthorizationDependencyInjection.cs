@@ -6,19 +6,17 @@ public static class AuthorizationDependencyInjection
 {
     public static IServiceCollection AddAuthorizationPolicies(this IServiceCollection services)
     {
-        services.AddAuthorization(options =>
-            {
-                services.AddAuthorizationBuilder();
-                
-                options.AddPolicy(AuthorizationPolicies.AdminOnly,
-                    policy => policy.RequireRole(nameof(RoleType.Admin)));
+        services.AddAuthorizationBuilder()
 
-                options.AddPolicy(AuthorizationPolicies.MemberOnly,
-                    policy => policy.RequireRole(nameof(RoleType.Member)));
+        .AddPolicy(AuthorizationPolicies.AdminOnly,
+            policy => policy.RequireAuthenticatedUser().RequireRole(nameof(RoleType.Admin)))
 
-                options.AddPolicy(AuthorizationPolicies.AuthenticatedUser,
-                    policy => policy.RequireAuthenticatedUser());
-            });
+        .AddPolicy(AuthorizationPolicies.MemberOnly,
+            policy => policy.RequireAuthenticatedUser().RequireRole(nameof(RoleType.Member)))
+
+        .AddPolicy(AuthorizationPolicies.AuthenticatedUser,
+            policy => policy.RequireAuthenticatedUser());
+
         return services;
     }
 }
