@@ -7,13 +7,13 @@ export interface User {
   isVerified: boolean;
 }
   
-export enum RolesType{
-    Admin,
-    Member
+export enum RolesType {
+  Admin = 'Admin',
+  Member = 'Member'
 }
 
-export enum Statustype{
-  Active,
-  Deactivate,
-  Delete
+export enum Statustype {
+  Active = 'Active',
+  Deactivate = 'Deactivate',
+  Delete = 'Delete'
 }

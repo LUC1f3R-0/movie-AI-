@@ -7,11 +7,13 @@ import { Login } from './pages/auth/login/login';
 import { Register } from './pages/auth/register/register';
 import { Movies } from './pages/movies/movies';
 import { TvShows } from './pages/tv-shows/tv-shows';
-import { Dashboard } from './pages/dashboard/dashboard';
 import { authGuard } from './guards/auth-guard/auth-guard';
 import { guestGuard } from './guards/guest-guard/guest-guard';
+import { RolesType } from './Models/user-model';
 
 export const routes: Routes = [
+
+  // Public routes
   {
     path: '',
     component: Navbar,
@@ -23,11 +25,35 @@ export const routes: Routes = [
       { path: 'shows', component: TvShows },
     ],
   },
-  { path: 'login', component: Login, canActivate:[guestGuard] },
-  { path: 'register', component: Register },
+
+  // Authentication
   {
-    path: 'dashboard',
+    path: 'login',
+    component: Login,
+    canActivate: [guestGuard]
+  },
+
+  {
+    path: 'register',
+    component: Register
+  },
+
+  // Admin
+  {
+    path: 'admin/dashboard',
+    data: { role: RolesType.Admin },
     canActivate: [authGuard],
-    loadComponent: () => import('./pages/dashboard/dashboard').then(m => m.Dashboard)
-  },  
+    loadComponent: () =>
+      import('./pages/dashboard/dashboard')
+        .then(m => m.Dashboard)
+  },
+  {
+    path: 'member/dashboard',
+    data: { role: RolesType.Member },
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/dashboard/dashboard')
+        .then(m => m.Dashboard)
+  }
+
 ];

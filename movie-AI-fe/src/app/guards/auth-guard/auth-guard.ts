@@ -1,19 +1,26 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { AuthService } from '../../services/auth-service';
 
-export const authGuard: CanActivateFn = (route, state) => {
+import { AuthService } from '../../services/auth-service';
+import { redirectByRole } from '../../core/utils/role-redirect';
+import { RolesType } from '../../Models/user-model';
+
+export const authGuard: CanActivateFn = (route) => {
 
   const authService = inject(AuthService);
   const router = inject(Router);
 
-  if (authService.currentUser()) {
-    return true;
+  const user = authService.currentUser();
+
+  if (!user) {
+    return router.createUrlTree(['/login']);
   }
 
-  return router.createUrlTree(['/login'], {
-    queryParams: {
-      returnUrl: state.url
-    }
-  });
+  const requiredRole = route.data['role'] as RolesType | undefined;
+
+  if (requiredRole !== undefined && user.role !== requiredRole) {
+    return redirectByRole(router, user);
+  }
+
+  return true;
 };

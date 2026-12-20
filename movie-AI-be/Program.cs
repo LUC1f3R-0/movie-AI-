@@ -69,7 +69,7 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddCorsConfiguration(builder.Configuration);
 
 builder.Services.AddJwtConfiguration(builder.Configuration);
-builder.Services.AddAuthorizationPolicies();
+// builder.Services.AddAuthorizationPolicies();
 
 builder.Services.AddHostedService<StartupInitializer>();
 
