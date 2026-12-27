@@ -54,6 +54,7 @@ builder.Services.AddHttpClient();
 // 3.4 Repository layer
 builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 builder.Services.AddScoped<ISessionRepository, SessionRepository>();
+builder.Services.AddScoped<IContentRepository, ContentRepository>();
 
 // 3.5 Security services
 builder.Services.AddScoped<IPasswordService, PasswordService>();
@@ -64,6 +65,8 @@ builder.Services.AddScoped<ITokenRefreshService, TokenRefreshService>();
 
 // 3.6 Application / Business services
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IPosterStorageService, LocalPosterStorageService>();
+builder.Services.AddScoped<IContentService, ContentService>();
 
 // CORS
 builder.Services.AddCorsConfiguration(builder.Configuration);

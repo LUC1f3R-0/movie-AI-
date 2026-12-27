@@ -4,7 +4,7 @@ using movie_AI_BE.Entities;
 
 namespace movie_AI_BE.Persistance.Configurations;
 
-public class SessionConfigurations : IEntityTypeConfiguration<Session>
+public sealed class SessionConfiguration: IEntityTypeConfiguration<Session>
 {
     public void Configure(EntityTypeBuilder<Session> builder)
     {
@@ -27,14 +27,14 @@ public class SessionConfigurations : IEntityTypeConfiguration<Session>
         builder.Property(s => s.DeviceId).HasMaxLength(128);
         builder.Property(s => s.DeviceName).HasMaxLength(255);
         // Timestamps
-        builder.Property(s => s.Expired_atutc).IsRequired();
-        builder.Property(s => s.Created_atutc).HasDefaultValueSql("CURRENT_TIMESTAMP").IsRequired();
-        builder.Property(s => s.Updated_atutc).HasDefaultValueSql("CURRENT_TIMESTAMP").IsRequired();
-        builder.Property(s => s.Revoked_atutc).IsRequired(false);
+        builder.Property(s => s.ExpiredAtUtc).IsRequired();
+        builder.Property(s => s.CreatedAtUtc).HasDefaultValueSql("CURRENT_TIMESTAMP").IsRequired();
+        builder.Property(s => s.UpdatedAtUtc).HasDefaultValueSql("CURRENT_TIMESTAMP").IsRequired();
+        builder.Property(s => s.RevokedAtUtc).IsRequired(false);
         // Indexes
         builder.HasIndex(s => s.UserId);
-        builder.HasIndex(s => s.Expired_atutc);
+        builder.HasIndex(s => s.ExpiredAtUtc);
         // Foreign Key Relationship
-        builder.HasOne(s => s.User).WithMany(u => u.Sessions).HasForeignKey(s => s.UserId).IsRequired().OnDelete(DeleteBehavior.Cascade);
+        builder.HasOne(s => s.User).WithMany(u => u.Sessions).HasForeignKey(s => s.UserId).OnDelete(DeleteBehavior.Cascade);
     }
 }

@@ -44,7 +44,7 @@ public sealed class AuthService : IAuthService
         {
             Name = input.Name ?? string.Empty,
             Email = input.Email,
-            Hashed_Password = hashedPassword
+            HashedPassword = hashedPassword
         };
         var createdUser = await _authRepository.AddUserAsync(user, ct);
         return ConvertTo(createdUser);
@@ -53,15 +53,13 @@ public sealed class AuthService : IAuthService
     public async Task<LoginResponse> LoginAsync(LoginInput input, CancellationToken ct   = default)
     {
         var user = await _authRepository.GetUserByEmailAsync(input.Email, ct);
-        if (user is null || !_passwordService.Verify(input.Password, user.Hashed_Password))
+        if (user is null || !_passwordService.Verify(input.Password, user.HashedPassword))
         {
             throw new UnauthorizedException("Invalid email or password.", AppErrorCodes.InvalidCredentials);
         }
         var refreshSecret = _tokenService.GenerateRefreshToken();
         var refreshTokenHash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(refreshSecret.Value)));
-
-        var now = DateTimeOffset.UtcNow;
-
+        
         var session = new Session
         {
             UserId = user.Id,
@@ -70,10 +68,8 @@ public sealed class AuthService : IAuthService
             IpAddress = input.IpAddress,
             DeviceId = input.DeviceId,
             DeviceName = input.DeviceName,
-
-            Created_atutc = now,
-            Updated_atutc = now,
-            Expired_atutc = refreshSecret.ExpiresAtUtc
+            
+            ExpiredAtUtc = refreshSecret.ExpiresAtUtc
         };
 
         await _sessionRepository.AddSessionAsync(session, ct);

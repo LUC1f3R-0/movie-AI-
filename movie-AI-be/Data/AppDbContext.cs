@@ -9,11 +9,13 @@ public class AppDbContext : DbContext
 
     public DbSet<User> Users => Set<User>();
     public DbSet<Session> Sessions => Set<Session>();
+    public DbSet<Content> Contents => Set<Content>();
+    public DbSet<Genre> Genres => Set<Genre>();
+    public DbSet<ContentGenre> ContentGenres => Set<ContentGenre>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
     }
 }

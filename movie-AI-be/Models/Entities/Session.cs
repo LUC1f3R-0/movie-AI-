@@ -10,10 +10,10 @@ public sealed class Session
     public string? DeviceId { get; set; }
     public string? DeviceName { get; set; }
     
-    public DateTimeOffset Expired_atutc { get; set; }
-    public DateTimeOffset Created_atutc { get; set; }
-    public DateTimeOffset Updated_atutc { get; set; }
-    public DateTimeOffset? Revoked_atutc { get; set; }
+    public DateTimeOffset ExpiredAtUtc { get; set; }
+    public DateTimeOffset CreatedAtUtc { get; set; }
+    public DateTimeOffset UpdatedAtUtc { get; set; }
+    public DateTimeOffset? RevokedAtUtc { get; set; }
 
     // Navigation property
     public User User { get; set; } = null!;
