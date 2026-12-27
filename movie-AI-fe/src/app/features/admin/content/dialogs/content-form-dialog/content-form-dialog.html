@@ -1,0 +1,213 @@
+
+<h2 mat-dialog-title class="text-xl font-bold text-gray-800">
+  Add New Content
+</h2>
+
+<form [formGroup]="contentForm" (ngSubmit)="submitContent()">
+
+  <mat-dialog-content class="max-h-[70vh]!">
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+      <!-- Title -->
+      <mat-form-field appearance="outline" class="w-full sm:col-span-2">
+        <mat-label>Title</mat-label>
+
+        <input
+          matInput
+          formControlName="Title"
+          placeholder="Movie title"
+        >
+
+        @if (contentForm.controls.Title.hasError('required')) {
+          <mat-error>Title is required</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Description -->
+      <mat-form-field appearance="outline" class="w-full sm:col-span-2">
+        <mat-label>Description</mat-label>
+
+        <textarea
+          matInput
+          rows="4"
+          formControlName="Description"
+          placeholder="Enter movie description"
+        ></textarea>
+
+        @if (contentForm.controls.Description.hasError('required')) {
+          <mat-error>Description is required</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Poster Image -->
+      <div class="sm:col-span-2">
+
+        <label class="mb-2 block text-sm font-medium text-gray-700">
+          Movie Poster
+        </label>
+
+        <input
+          type="file"
+          accept="image/*"
+          (change)="onPosterSelected($event)"
+          class="block w-full cursor-pointer rounded-lg border border-gray-300
+                 bg-gray-50 text-sm text-gray-700
+                 file:mr-4 file:cursor-pointer file:border-0
+                 file:bg-blue-600 file:px-4 file:py-3
+                 file:text-white hover:file:bg-blue-700"
+        />
+
+        @if (posterError) {
+          <p class="mt-2 text-sm text-red-500">
+            {{ posterError }}
+          </p>
+        }
+
+        <!-- Poster Preview -->
+        @if (posterPreview) {
+
+          <div class="mt-4 rounded-lg border border-gray-200 p-4">
+
+            <div class="mb-3 flex items-center justify-between">
+              <p class="text-sm font-semibold text-gray-700">
+                Selected Poster
+              </p>
+
+              <button
+                type="button"
+                (click)="removePoster()"
+                class="text-sm font-medium text-red-500 hover:text-red-700"
+              >
+                Remove
+              </button>
+            </div>
+
+            <img
+              [src]="posterPreview"
+              alt="Movie poster preview"
+              class="h-64 w-auto max-w-full rounded-lg border border-gray-200 object-contain"
+            />
+
+            <p class="mt-2 text-xs text-gray-500">
+              {{ selectedPoster?.name }}
+            </p>
+
+          </div>
+
+        }
+
+      </div>
+
+      <!-- Release Year -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Release Year</mat-label>
+
+        <input
+          matInput
+          type="number"
+          formControlName="Year"
+        >
+
+        @if (contentForm.controls.Year.hasError('min')) {
+          <mat-error>Enter a valid release year</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Content Type -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Content Type</mat-label>
+
+        <mat-select formControlName="ContentType">
+          <mat-option [value]="ContentType.movies">
+            Movie
+          </mat-option>
+
+          <mat-option [value]="ContentType.tvshows">
+            TV Show
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- YouTube Link -->
+      <mat-form-field appearance="outline" class="w-full sm:col-span-2">
+        <mat-label>YouTube Link (Optional)</mat-label>
+
+        <input
+          matInput
+          type="url"
+          formControlName="YoutubeLink"
+          placeholder="https://youtube.com/..."
+        >
+      </mat-form-field>
+
+      <!-- Existing Genre IDs -->
+      <mat-form-field appearance="outline" class="w-full sm:col-span-2">
+        <mat-label>Existing Genre IDs</mat-label>
+
+        <input
+          matInput
+          formControlName="ExistingGenreIdsText"
+          placeholder="1, 2, 3"
+        >
+
+        <mat-hint>
+          Enter genre IDs separated by commas
+        </mat-hint>
+      </mat-form-field>
+
+      <!-- New Genres -->
+      <mat-form-field appearance="outline" class="w-full sm:col-span-2">
+        <mat-label>New Genres</mat-label>
+
+        <input
+          matInput
+          formControlName="NewGenresText"
+          placeholder="Action, Adventure, Sci-Fi"
+        >
+
+        <mat-hint>
+          Enter new genre names separated by commas
+        </mat-hint>
+      </mat-form-field>
+
+    </div>
+
+    <!-- Options -->
+    <div class="flex flex-wrap gap-6 py-3">
+
+      <mat-checkbox formControlName="Status">
+        Active
+      </mat-checkbox>
+
+      <mat-checkbox formControlName="IsMembersOnly">
+        Members Only
+      </mat-checkbox>
+
+    </div>
+
+  </mat-dialog-content>
+
+  <!-- Actions -->
+  <mat-dialog-actions align="end" class="px-6 pb-4">
+
+    <button
+      mat-button
+      type="button"
+      (click)="closeDialog()"
+    >
+      Cancel
+    </button>
+
+    <button
+      mat-flat-button
+      color="primary"
+      type="submit"
+      [disabled]="contentForm.invalid"
+    >
+      Create Content
+    </button>
+
+  </mat-dialog-actions>
+
+</form>

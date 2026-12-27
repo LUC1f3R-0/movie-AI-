@@ -44,5 +44,9 @@ export const routes: Routes = [
     canActivate: [authGuard],
     data: { role: RolesType.Member },
     loadChildren: () => import('./features/member/member.routes').then(M => M.MEMBER_ROUTES)
+  },
+  {
+    path: '**',
+    redirectTo: ''
   }
 ];

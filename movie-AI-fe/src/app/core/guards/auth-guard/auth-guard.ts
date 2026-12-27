@@ -1,26 +1,42 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-
-import { AuthService } from '../../../core/services/auth-service';
-import { redirectByRole } from '../../../core/utils/role-redirect';
+import { AuthService } from '../../services/auth-service';
 import { RolesType } from '../../../shared/Models/user-model';
+import { catchError, map, of } from 'rxjs';
 
-export const authGuard: CanActivateFn = (route) => {
+export const authGuard: CanActivateFn = (route, state) => {
 
   const authService = inject(AuthService);
   const router = inject(Router);
 
-  const user = authService.currentUser();
-
-  if (!user) {
-    return router.createUrlTree(['/login']);
-  }
-
   const requiredRole = route.data['role'] as RolesType | undefined;
 
-  if (requiredRole !== undefined && user.role !== requiredRole) {
-    return redirectByRole(router, user);
-  }
+  return authService.me().pipe(
 
-  return true;
+    map(user => {
+
+      // Not authenticated
+      if (!user) {
+        return router.createUrlTree(['/login'], {
+          queryParams: { returnUrl: state.url }
+        });
+      }
+
+      // Authenticated, but wrong role
+      if (requiredRole && user.role !== requiredRole) {
+
+        if (user.role === RolesType.Admin) {
+          return router.createUrlTree(['/admin/dashboard']);
+        }
+
+        return router.createUrlTree(['/member/dashboard']);
+      }
+
+      return true;
+    }),
+
+    catchError(() =>
+      of(router.createUrlTree(['/login']))
+    )
+  );
 };
